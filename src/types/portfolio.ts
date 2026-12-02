@@ -12,6 +12,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   embeddable?: boolean;
+  previewImage?: string;
   metrics: string;
 }
 

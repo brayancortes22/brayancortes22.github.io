@@ -1,55 +1,68 @@
-import { useCallback, useState } from 'react';
-import { FallbackGallery2D } from './components/FallbackGallery2D';
+import { useCallback, useEffect, useState } from 'react';
 import { HudNavbar } from './components/HudNavbar';
 import { ProjectInspectorModal } from './components/ProjectInspectorModal';
 import { RecruiterDrawer } from './components/RecruiterDrawer';
 import { ThreeErrorBoundary } from './components/ThreeErrorBoundary';
+import { VerticalShowcase } from './components/VerticalShowcase';
 import { PROJECTS } from './data/projects';
-import { TunnelScene } from './scene/TunnelScene';
+import { TornadoBackground } from './scene/TornadoBackground';
 import type { ProjectItem } from './types/portfolio';
 
 export function App() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [autoPilot, setAutoPilot] = useState(true);
-  const [is2DMode, setIs2DMode] = useState(false);
+  const [autoScroll, setAutoScroll] = useState(false);
+  const [webglEnabled, setWebglEnabled] = useState(true);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
 
   const handleWebGLError = useCallback(() => {
-    setIs2DMode(true);
+    setWebglEnabled(false);
   }, []);
 
+  // Optional user-triggered smooth vertical auto-scroll (OFF by default)
+  useEffect(() => {
+    if (!autoScroll) return;
+    let rafId = 0;
+
+    const step = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setAutoScroll(false);
+        return;
+      }
+      window.scrollBy(0, 1.3);
+      rafId = requestAnimationFrame(step);
+    };
+
+    const stopOnWheel = () => setAutoScroll(false);
+    window.addEventListener('wheel', stopOnWheel, { passive: true });
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('wheel', stopOnWheel);
+    };
+  }, [autoScroll]);
+
   return (
-    <div className="relative w-screen h-screen bg-[#05070C] text-[#F8FAFC] overflow-hidden select-none">
+    <div className="relative min-h-screen w-full bg-[#05070C] text-[#F8FAFC]">
+      {webglEnabled && (
+        <ThreeErrorBoundary fallback={null}>
+          <TornadoBackground onWebGLError={handleWebGLError} />
+        </ThreeErrorBoundary>
+      )}
+
       <HudNavbar
-        projects={PROJECTS}
-        activeIndex={activeIndex}
-        autoPilot={autoPilot}
-        is2DMode={is2DMode}
-        onToggleAutoPilot={() => setAutoPilot((prev) => !prev)}
-        onToggle2DMode={() => setIs2DMode((prev) => !prev)}
-        onSelectIndex={(idx) => setActiveIndex(idx)}
-        onOpenProject={(project) => setSelectedProject(project)}
+        autoScroll={autoScroll}
+        onToggleAutoScroll={() => setAutoScroll((prev) => !prev)}
         onOpenRecruiter={() => setRecruiterOpen(true)}
       />
 
-      {is2DMode ? (
-        <FallbackGallery2D projects={PROJECTS} onSelectProject={setSelectedProject} />
-      ) : (
-        <ThreeErrorBoundary
-          fallback={<FallbackGallery2D projects={PROJECTS} onSelectProject={setSelectedProject} />}
-        >
-          <TunnelScene
-            projects={PROJECTS}
-            autoPilot={autoPilot}
-            selectedProject={selectedProject}
-            activeIndex={activeIndex}
-            onActiveIndexChange={setActiveIndex}
-            onSelectProject={setSelectedProject}
-            onWebGLError={handleWebGLError}
-          />
-        </ThreeErrorBoundary>
-      )}
+      <VerticalShowcase
+        projects={PROJECTS}
+        onInspectProject={setSelectedProject}
+        onOpenRecruiter={() => setRecruiterOpen(true)}
+      />
 
       <ProjectInspectorModal
         project={selectedProject}

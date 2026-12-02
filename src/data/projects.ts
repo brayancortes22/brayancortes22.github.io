@@ -17,7 +17,10 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ['.NET 10', 'DuckDB', 'Three.js', 'React 19', 'Parquet', 'Polly'],
     accentColor: '#38BDF8',
+    liveUrl: 'https://nasa-earth-trend-detective.vercel.app/',
     repoUrl: 'https://github.com/brayancortes22',
+    embeddable: true,
+    previewImage: '/previews/nasa.png',
     metrics: '< 50 ms OLAP · 60 FPS WebGL',
   },
   {
@@ -57,6 +60,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://accesorios-lilis-2026.vercel.app',
     repoUrl: 'https://github.com/brayancortes22/accesorios-lilis',
     embeddable: true,
+    previewImage: '/previews/lilis.png',
     metrics: 'Live in Prod · PBKDF2 100k',
   },
   {
@@ -78,6 +82,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://autogestion-sena.vercel.app',
     repoUrl: 'https://github.com/brayancortes22',
     embeddable: true,
+    previewImage: '/previews/sena.png',
     metrics: '4 Capas · Real-Time WebSockets',
   },
   {
@@ -99,6 +104,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://carbeat-pi.vercel.app',
     repoUrl: 'https://github.com/brayancortes22',
     embeddable: true,
+    previewImage: '/previews/carbeat.png',
     metrics: '60 FPS · Adaptive 3D/2D',
   },
   {
