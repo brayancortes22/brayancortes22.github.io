@@ -1,28 +1,20 @@
 import { ArrowDown, Award, Briefcase, Download, FileText, Sparkles } from 'lucide-react';
 import { CV_DOCUMENTS, EXPERIENCES, PROFILE } from '../data/profile';
 import type { ProjectItem } from '../types/portfolio';
-import { ElectronPreviewWindow } from './ElectronPreviewWindow';
+import { ProjectSplitRow } from './ProjectSplitRow';
 
 interface VerticalShowcaseProps {
   projects: ProjectItem[];
-  onInspectProject: (project: ProjectItem) => void;
   onOpenRecruiter: () => void;
 }
 
-export function VerticalShowcase({
-  projects,
-  onInspectProject,
-  onOpenRecruiter,
-}: VerticalShowcaseProps) {
-  const liveProjects = projects.filter((p) => p.liveUrl && p.embeddable);
-  const loopProjects = [...projects, ...projects];
-
+export function VerticalShowcase({ projects, onOpenRecruiter }: VerticalShowcaseProps) {
   return (
     <main className="relative z-10 w-full">
-      {/* 1. HERO SECTION (Apple-style Centerpiece) */}
+      {/* 1. HERO SECTION */}
       <section
         id="inicio"
-        className="min-h-[88vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-12 max-w-5xl mx-auto"
+        className="min-h-[82vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-10 max-w-5xl mx-auto"
       >
         <div className="glass-panel inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6">
           <Sparkles className="w-3.5 h-3.5 text-sky-400" />
@@ -44,10 +36,10 @@ export function VerticalShowcase({
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href="#proyectos-en-vivo"
+            href="#proyectos"
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 font-bold text-sm hover:bg-sky-100 transition shadow-[0_0_30px_rgba(255,255,255,0.22)]"
           >
-            <span>Explorar Apps en Vivo</span>
+            <span>Explorar Proyectos</span>
             <ArrowDown className="w-4 h-4" />
           </a>
           <button
@@ -61,89 +53,29 @@ export function VerticalShowcase({
         </div>
       </section>
 
-      {/* 2. LIVE WIDESCREEN MINI-ELECTRON SHOWCASE (Vertical Scroll) */}
-      <section id="proyectos-en-vivo" className="px-4 sm:px-8 py-12 max-w-6xl mx-auto space-y-16">
-        <div className="text-center max-w-2xl mx-auto">
+      {/* 2. SPLIT SHOWCASE: LEFT CARD + RIGHT LIVE APP (NO MODALS) */}
+      <section id="proyectos" className="px-4 sm:px-8 py-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">
-            Aplicaciones Desplegadas en Producción
+            Portafolio Interactivo · 8 Proyectos Reales
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-            Interactúa en Tiempo Real
+            Arquitectura & Apps en Vivo
           </h2>
           <p className="text-sm text-slate-300">
-            Desplázate hacia abajo para ver cada plataforma completa sin recortes. Haz clic en{' '}
-            <strong className="text-sky-300">Interactuar</strong> para navegar dentro de la aplicación.
+            Al bajar encontrarás cada proyecto con su tarjeta técnica a la izquierda y su vista en vivo o arquitectura a la derecha.
           </p>
         </div>
 
-        <div className="space-y-14">
-          {liveProjects.map((project) => (
-            <ElectronPreviewWindow
-              key={project.id}
-              project={project}
-              onInspect={onInspectProject}
-            />
+        <div className="space-y-12">
+          {projects.map((project) => (
+            <ProjectSplitRow key={project.id} project={project} />
           ))}
         </div>
       </section>
 
-      {/* 3. INFINITE LOOP MARQUEE OF ALL 8 PROJECTS */}
-      <section id="loop-infinito" className="py-16 overflow-hidden">
-        <div className="px-4 sm:px-8 max-w-6xl mx-auto mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-2">
-              Ecosistema Completo · Loop Infinito
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Todos los Proyectos & Arquitectura
-            </h2>
-          </div>
-          <p className="text-xs font-mono text-slate-400">
-            Pasa el mouse para pausar · Clic en cualquier tarjeta para detalles
-          </p>
-        </div>
-
-        <div className="relative w-full overflow-hidden py-4">
-          <div className="animate-marquee gap-5 px-4">
-            {loopProjects.map((project, index) => (
-              <button
-                key={`${project.id}-${index}`}
-                type="button"
-                onClick={() => onInspectProject(project)}
-                className="w-[330px] sm:w-[370px] shrink-0 glass-panel rounded-3xl p-6 text-left hover:border-sky-400/60 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs" style={{ color: project.accentColor }}>
-                      {project.indexLabel} · {project.category}
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-400">{project.year}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-white mb-1">{project.title}</h3>
-                  <p className="text-xs text-sky-300 mb-3">{project.subtitle}</p>
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4 line-clamp-3">
-                    {project.summary}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
-                  {project.stack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. EXPERIENCE, CERTIFICATIONS & CVs */}
-      <section id="experiencia" className="px-4 sm:px-8 py-14 max-w-6xl mx-auto">
+      {/* 3. EXPERIENCE, CERTIFICATIONS & CVs */}
+      <section id="experiencia" className="px-4 sm:px-8 py-14 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="glass-panel rounded-3xl p-6 sm:p-8">
             <h2 className="text-xs font-mono uppercase tracking-widest text-sky-400 mb-5 flex items-center gap-2">

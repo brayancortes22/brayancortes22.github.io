@@ -18,25 +18,17 @@ export function HudNavbar({
         className="glass-panel pointer-events-auto rounded-full px-5 py-2.5 flex items-center gap-3 hover:border-sky-400/40 transition"
       >
         <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shadow-[0_0_12px_#38BDF8]" />
-        <div>
-          <p className="text-xs font-mono uppercase tracking-widest text-sky-400">
-            BSCL // PORTFOLIO
-          </p>
-        </div>
+        <p className="text-xs font-mono uppercase tracking-widest text-sky-400">
+          BSCL // PORTFOLIO
+        </p>
       </a>
 
       <nav className="glass-panel pointer-events-auto rounded-full p-1.5 flex items-center gap-1">
         <a
-          href="#proyectos-en-vivo"
+          href="#proyectos"
           className="px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 hover:bg-white/10 transition hidden sm:inline-block"
         >
-          Apps en Vivo
-        </a>
-        <a
-          href="#loop-infinito"
-          className="px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 hover:bg-white/10 transition hidden md:inline-block"
-        >
-          Loop Infinito
+          Proyectos
         </a>
         <a
           href="#experiencia"
