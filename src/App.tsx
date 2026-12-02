@@ -51,7 +51,9 @@ export function App() {
 
       <HudNavbar
         autoScroll={autoScroll}
+        webglEnabled={webglEnabled}
         onToggleAutoScroll={() => setAutoScroll((prev) => !prev)}
+        onToggleWebGL={() => setWebglEnabled((prev) => !prev)}
         onOpenRecruiter={() => setRecruiterOpen(true)}
       />
 

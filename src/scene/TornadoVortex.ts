@@ -1,34 +1,41 @@
 import * as THREE from 'three';
 
-const PARTICLE_COUNT = 3600;
-const RING_COUNT = 16;
-
 export interface TornadoVortexHandle {
   group: THREE.Group;
   update: (time: number, travelOffset: number) => void;
   dispose: () => void;
 }
 
+export interface TornadoOptions {
+  particleCount?: number;
+  ringCount?: number;
+}
+
 /**
- * Creates a real-time 3D helical tornado vortex of glowing particles and orbital rings.
+ * Creates a real-time 3D helical tornado vortex of glowing particles and orbital rings,
+ * dynamically scaled for high-end or low-resource hardware.
  */
-export function createTornadoVortex(loopLength: number): TornadoVortexHandle {
+export function createTornadoVortex(
+  loopLength: number,
+  options: TornadoOptions = {}
+): TornadoVortexHandle {
+  const particleCount = options.particleCount ?? 2200;
+  const ringCount = options.ringCount ?? 14;
   const group = new THREE.Group();
 
-  const positions = new Float32Array(PARTICLE_COUNT * 3);
-  const colors = new Float32Array(PARTICLE_COUNT * 3);
-  const baseAngles = new Float32Array(PARTICLE_COUNT);
-  const baseRadii = new Float32Array(PARTICLE_COUNT);
-  const baseZ = new Float32Array(PARTICLE_COUNT);
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+  const baseAngles = new Float32Array(particleCount);
+  const baseRadii = new Float32Array(particleCount);
+  const baseZ = new Float32Array(particleCount);
 
   const colorCyan = new THREE.Color('#38BDF8');
   const colorIndigo = new THREE.Color('#818CF8');
   const colorWhite = new THREE.Color('#F8FAFC');
 
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    const t = i / PARTICLE_COUNT;
+  for (let i = 0; i < particleCount; i++) {
+    const t = i / particleCount;
     const z = (Math.random() - 0.5) * loopLength;
-    // Funnel / tornado radius widens slightly with distance and spirals tightly
     const radius = 5.5 + Math.pow(Math.random(), 1.3) * 14.0;
     const angle = t * Math.PI * 24 + z * 0.28 + Math.random() * 0.5;
 
@@ -63,9 +70,8 @@ export function createTornadoVortex(loopLength: number): TornadoVortexHandle {
   const particles = new THREE.Points(particleGeo, particleMat);
   group.add(particles);
 
-  // Volumetric orbital rings along the tornado tunnel
   const rings: { mesh: THREE.Mesh; baseZ: number; speed: number }[] = [];
-  const ringGeo = new THREE.TorusGeometry(9.2, 0.025, 8, 96);
+  const ringGeo = new THREE.TorusGeometry(9.2, 0.025, 8, 72);
   const ringMat = new THREE.MeshBasicMaterial({
     color: 0x38bdf8,
     transparent: true,
@@ -73,9 +79,9 @@ export function createTornadoVortex(loopLength: number): TornadoVortexHandle {
     blending: THREE.AdditiveBlending,
   });
 
-  for (let i = 0; i < RING_COUNT; i++) {
+  for (let i = 0; i < ringCount; i++) {
     const mesh = new THREE.Mesh(ringGeo, ringMat);
-    const rz = -i * (loopLength / RING_COUNT);
+    const rz = -i * (loopLength / ringCount);
     mesh.position.z = rz;
     mesh.rotation.z = i * 0.4;
     const scale = 0.85 + (i % 3) * 0.18;
@@ -89,15 +95,14 @@ export function createTornadoVortex(loopLength: number): TornadoVortexHandle {
   const update = (time: number, travelOffset: number) => {
     const posAttr = particleGeo.getAttribute('position') as THREE.BufferAttribute;
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    for (let i = 0; i < particleCount; i++) {
       let relZ = (baseZ[i] - travelOffset) % loopLength;
       if (relZ > halfLoop) relZ -= loopLength;
       if (relZ < -halfLoop) relZ += loopLength;
 
-      // Tornado swirl: angular velocity increases closer to center
       const angularSpeed = 0.22 + (12 / (baseRadii[i] + 2)) * 0.12;
       const angle = baseAngles[i] + time * angularSpeed - relZ * 0.06;
-      const pulseRadius = baseRadii[i] + Math.sin(time * 1.2 + i) * 0.25;
+      const pulseRadius = baseRadii[i] + Math.sin(time * 1.2 + i) * 0.22;
 
       posAttr.setXYZ(i, Math.cos(angle) * pulseRadius, Math.sin(angle) * pulseRadius, relZ);
     }

@@ -54,7 +54,7 @@ export function VerticalShowcase({ projects, onOpenRecruiter }: VerticalShowcase
       </section>
 
       {/* 2. SPLIT SHOWCASE: LEFT CARD + RIGHT LIVE APP (NO MODALS) */}
-      <section id="proyectos" className="px-4 sm:px-8 py-12 max-w-7xl mx-auto">
+      <section id="proyectos" className="px-3 sm:px-6 lg:px-8 py-12 max-w-[1440px] mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">
             Portafolio Interactivo · 8 Proyectos Reales
@@ -75,7 +75,7 @@ export function VerticalShowcase({ projects, onOpenRecruiter }: VerticalShowcase
       </section>
 
       {/* 3. EXPERIENCE, CERTIFICATIONS & CVs */}
-      <section id="experiencia" className="px-4 sm:px-8 py-14 max-w-7xl mx-auto">
+      <section id="experiencia" className="px-3 sm:px-6 lg:px-8 py-14 max-w-[1440px] mx-auto">
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="glass-panel rounded-3xl p-6 sm:p-8">
             <h2 className="text-xs font-mono uppercase tracking-widest text-sky-400 mb-5 flex items-center gap-2">
