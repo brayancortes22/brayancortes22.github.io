@@ -31,7 +31,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Algeri Coffee (vía I.E. Juan XXIII)',
     period: '2023 (6 meses)',
     summary:
-      'Desarrollo en PHP de plataforma E-Commerce de catálogo comercial y pedidos con entrega completa de código fuente al cliente.',
+      'Diseño y desarrollo en PHP 8 y MySQL (PDO) de plataforma E-Commerce con catálogo dinámico filtrable, carrito en sesión con cierre por WhatsApp, roles Admin/Cliente, carga validada de productos y reporte de ventas.',
   },
 ];
 
