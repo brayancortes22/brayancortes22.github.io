@@ -1,4 +1,5 @@
-import { ArrowDown, Award, Briefcase, Download, FileText, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown, Award, Briefcase, Check, Download, FileText, Share2, Sparkles } from 'lucide-react';
 import { CV_DOCUMENTS, EXPERIENCES, PROFILE } from '../data/profile';
 import type { ProjectItem } from '../types/portfolio';
 import { ProjectSplitRow } from './ProjectSplitRow';
@@ -9,6 +10,18 @@ interface VerticalShowcaseProps {
 }
 
 export function VerticalShowcase({ projects, onOpenRecruiter }: VerticalShowcaseProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.portfolioUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.open(PROFILE.portfolioUrl, '_blank', 'noreferrer');
+    }
+  };
+
   return (
     <main className="relative z-10 w-full">
       {/* 1. HERO SECTION */}
@@ -49,6 +62,15 @@ export function VerticalShowcase({ projects, onOpenRecruiter }: VerticalShowcase
           >
             <FileText className="w-4 h-4 text-sky-400" />
             <span>Hojas de Vida (PDF) & Contacto</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleShare}
+            className="flex items-center gap-2 px-5 py-3 rounded-full glass-panel hover:border-emerald-400/50 text-slate-200 font-semibold text-sm transition cursor-pointer"
+            title="Copiar enlace oficial de tu portafolio para compartir"
+          >
+            {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4 text-indigo-400" />}
+            <span>{copied ? '¡Enlace copiado!' : 'Compartir (.github.io)'}</span>
           </button>
         </div>
       </section>
