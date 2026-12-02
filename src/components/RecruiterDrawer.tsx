@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Award, Briefcase, Download, Github, Linkedin, Mail, Phone, Send, X } from 'lucide-react';
+import { Award, Briefcase, Download, Github, Globe, Linkedin, Mail, Phone, Send, X } from 'lucide-react';
 import { CV_DOCUMENTS, EXPERIENCES, PROFILE, REFERENCES } from '../data/profile';
 
 interface RecruiterDrawerProps {
@@ -38,6 +38,9 @@ export function RecruiterDrawer({ open, onClose }: RecruiterDrawerProps) {
             <h2 className="text-2xl font-extrabold text-white">{PROFILE.fullName}</h2>
             <p className="text-sm text-slate-300 mt-1">{PROFILE.role}</p>
             <div className="flex flex-wrap gap-3 mt-3 text-xs text-slate-300">
+              <a href={PROFILE.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sky-300 hover:text-sky-200">
+                <Globe className="w-3.5 h-3.5" /> brayancortes22.github.io
+              </a>
               <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-sky-400">
                 <Github className="w-3.5 h-3.5" /> GitHub
               </a>

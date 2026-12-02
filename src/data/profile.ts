@@ -9,6 +9,7 @@ export const PROFILE = {
   phone: '+57 310 2944 906',
   githubUrl: 'https://github.com/brayancortes22',
   linkedinUrl: 'https://www.linkedin.com/in/brayan-stid-cortes-lombana',
+  portfolioUrl: 'https://brayancortes22.github.io/',
   bio: 'Tecnólogo en Análisis y Desarrollo de Software y Técnico en Programación de Software (SENA) con 1 año de experiencia práctica en desarrollo ERP Dynamics 365 F&O (X++), arquitecturas .NET 10 / Java 21, gráficos WebGL a 60 FPS e Ingeniería Asistida por IA.',
   certifications: [
     'Galactic Problem Solver — NASA Space Apps Challenge (Nov 2026)',
