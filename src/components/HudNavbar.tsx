@@ -1,20 +1,28 @@
-import { Cpu, FileText, Pause, Play } from 'lucide-react';
+import { Cpu, FileText, Globe, Pause, Play } from 'lucide-react';
+
+import type { Locale } from '../types/portfolio';
+import { UI_TEXT } from '../i18n/translations';
 
 interface HudNavbarProps {
+  locale: Locale;
   autoScroll: boolean;
   webglEnabled: boolean;
+  onToggleLocale: () => void;
   onToggleAutoScroll: () => void;
   onToggleWebGL: () => void;
   onOpenRecruiter: () => void;
 }
 
 export function HudNavbar({
+  locale,
   autoScroll,
   webglEnabled,
+  onToggleLocale,
   onToggleAutoScroll,
   onToggleWebGL,
   onOpenRecruiter,
 }: HudNavbarProps) {
+  const t = UI_TEXT[locale];
   return (
     <header className="fixed top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 z-30 flex items-center justify-between gap-2 pointer-events-none">
       <a
@@ -32,14 +40,27 @@ export function HudNavbar({
           href="#proyectos"
           className="px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-white/10 transition hidden md:inline-block"
         >
-          Proyectos
+          {t.navProjects}
         </a>
         <a
           href="#experiencia"
           className="px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-white/10 transition hidden md:inline-block"
         >
-          Experiencia
+          {t.navExperience}
         </a>
+
+        <button
+          type="button"
+          onClick={onToggleLocale}
+          aria-label={locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a Español'}
+          title={locale === 'es' ? 'Switch language to English (EN)' : 'Cambiar idioma a Español (ES)'}
+          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-xs font-semibold hover:bg-white/10 border border-white/10 text-slate-200 transition cursor-pointer"
+        >
+          <Globe className="w-3.5 h-3.5 text-sky-400" />
+          <span className={locale === 'es' ? 'text-sky-300' : 'text-slate-400'}>ES</span>
+          <span className="text-slate-600">/</span>
+          <span className={locale === 'en' ? 'text-sky-300' : 'text-slate-400'}>EN</span>
+        </button>
 
         <button
           type="button"
@@ -49,10 +70,14 @@ export function HudNavbar({
               ? 'bg-amber-500/20 border border-amber-400/40 text-amber-200'
               : 'hover:bg-white/10 text-slate-200'
           }`}
-          title="Desactivar o activar fondo 3D (Modo Ligero para PCs de bajos recursos)"
+          title={
+            locale === 'es'
+              ? 'Desactivar o activar fondo 3D (Modo Ligero para PCs de bajos recursos)'
+              : 'Toggle 3D background (Lite Mode for low-resource devices)'
+          }
         >
           <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-          <span className="hidden lg:inline">{webglEnabled ? '3D On' : 'Modo Ligero'}</span>
+          <span className="hidden lg:inline">{webglEnabled ? t.mode3dOn : t.modeLight}</span>
         </button>
 
         <button
@@ -63,10 +88,16 @@ export function HudNavbar({
               ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-200'
               : 'hover:bg-white/10 text-slate-200'
           }`}
-          title="Activar o pausar recorrido automático hacia abajo"
+          title={
+            locale === 'es'
+              ? 'Activar o pausar recorrido automático hacia abajo'
+              : 'Start or pause smooth vertical auto-tour'
+          }
         >
           {autoScroll ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 text-sky-400" />}
-          <span className="hidden sm:inline">{autoScroll ? 'Pausar' : 'Auto-Recorrido'}</span>
+          <span className="hidden sm:inline">
+            {autoScroll ? t.autoScrollPause : t.autoScrollPlay}
+          </span>
         </button>
 
         <button
@@ -75,7 +106,7 @@ export function HudNavbar({
           className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold bg-sky-500/20 border border-sky-400/40 text-sky-200 hover:bg-sky-500/30 transition cursor-pointer"
         >
           <FileText className="w-3.5 h-3.5" />
-          <span>Perfil & CVs</span>
+          <span>{t.profileCvsBtn}</span>
         </button>
       </nav>
     </header>
