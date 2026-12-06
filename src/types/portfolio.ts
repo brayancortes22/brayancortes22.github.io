@@ -1,3 +1,5 @@
+export type Locale = 'es' | 'en';
+
 export interface ProjectItem {
   id: string;
   indexLabel: string;
