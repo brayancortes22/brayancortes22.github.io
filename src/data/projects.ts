@@ -1,6 +1,6 @@
-import type { ProjectItem } from '../types/portfolio';
+import type { Locale, ProjectItem } from '../types/portfolio';
 
-export const PROJECTS: ProjectItem[] = [
+const PROJECTS_ES: ProjectItem[] = [
   {
     id: 'nasa-trend-detective',
     indexLabel: '01',
@@ -9,7 +9,7 @@ export const PROJECTS: ProjectItem[] = [
     category: '3D & OLAP',
     year: '2026',
     summary:
-      'Globo terráqueo interactivo en WebGL a 60 FPS con cálculo astronómico del punto subsolar UTC y motor analítico columnar DuckDB sobre Apache Parquet.',
+      'Globo terráqueo interactivo en WebGL a 60 FPS co-creado con @DiegoArias32 y equipo, con punto subsolar UTC y motor analítico columnar DuckDB sobre Parquet.',
     highlights: [
       'Reconocimiento internacional Galactic Problem Solver (NASA Space Apps 2026).',
       'Consultas analíticas sobre cientos de miles de registros en < 50 ms con .NET 10 + DuckDB.',
@@ -117,8 +117,8 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'API bancaria transaccional en Java 21 LTS y Spring Boot 3.4 con garantía de consistencia ACID, idempotencia y control de concurrencia.',
     highlights: [
-      'Prevención de doble gasto mediante llaves de idempotencia y bloqueo optimista/pesimista.',
-      'Arquitectura limpia desacoplada con PostgreSQL, Spring Data JPA y pruebas automatizadas.',
+      'Prevención de doble gasto mediante llaves de idempotencia y bloqueo pesimista @Lock(PESSIMISTIC_WRITE).',
+      'Ordenamiento determinístico min(A, B) anti-deadlock con PostgreSQL y Spring Data JPA.',
       'Manejo estricto de excepciones de dominio y auditoría inmutable de movimientos.',
     ],
     stack: ['Java 21 LTS', 'Spring Boot 3.4', 'PostgreSQL', 'JPA', 'Clean Architecture'],
@@ -130,40 +130,132 @@ export const PROJECTS: ProjectItem[] = [
     id: 'algeri-coffee-php',
     indexLabel: '07',
     title: 'Algeri Coffee E-Commerce',
-    subtitle: 'Plataforma Comercial PHP 8 (Proyecto Productivo SENA)',
+    subtitle: 'Plataforma Comercial PHP (Proyecto Productivo SENA)',
     category: 'Full-Stack',
     year: '2023',
     summary:
-      'Tienda virtual desarrollada en PHP 8 y MySQL (PDO) para comercialización de café huilense con catálogo dinámico filtrable, carrito en sesión y cierre de pedidos vía WhatsApp.',
+      'Tienda virtual desarrollada en PHP para comercialización de café con catálogo dinámico, carrito de compras y gestión de pedidos.',
     highlights: [
-      'Catálogo filtrable por categorías, carrito persistente en sesión y checkout directo a WhatsApp.',
-      'Autenticación por roles (Admin/Cliente), carga validada de productos y reporte operativo de ventas.',
-      'Proyecto productivo de 6 meses avalado por el SENA y la I.E. Juan XXIII; demo serverless SQLite en Vercel.',
+      'Proyecto productivo de 6 meses validado por el SENA y la I.E. Juan XXIII.',
+      'Entrega íntegra de código fuente y documentación funcional al propietario de la marca.',
     ],
-    stack: ['PHP 8', 'MySQL / PDO', 'SQLite', 'Bootstrap 5', 'JavaScript'],
+    stack: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
     accentColor: '#FB923C',
-    liveUrl: 'https://algeri-coffee.vercel.app',
-    repoUrl: 'https://github.com/brayancortes22/algeri-coffee',
-    embeddable: true,
-    previewImage: '/previews/algeri.png',
-    metrics: '6 meses exp · Live Demo',
+    metrics: '6 meses exp · Entrega Prod',
   },
   {
     id: 'smart-ai-router',
     indexLabel: '08',
-    title: 'Smart AI Router & Flujos Agénticos',
-    subtitle: 'Orquestación Multi-Proveedor & Servidores MCP',
+    title: 'Smart AI Router & BSCL Antivirus',
+    subtitle: 'Rust + Tauri v2 · Enjambres MCP & Gateway IA',
     category: 'AI & Architecture',
     year: '2026',
     summary:
-      'Infraestructura de ruteo inteligente de LLMs con fallback en cascada y herramientas MCP para acelerar ingeniería de software, QA y documentación.',
+      'Infraestructura propia de ciberseguridad en Rust (YARA-X, AES-256-GCM, Ed25519) junto a ruteo cascada de LLMs y servidores MCP.',
     highlights: [
-      'Enrutamiento automático entre proveedores (Gemini, Groq, OpenRouter) sin interrupciones.',
-      'Diseño de pipelines agénticos, Prompt Engineering estructurado y auditoría de código.',
+      'BSCL Antivirus Windows User-Space en Rust + Tauri v2 con inspección PE y YARA-X.',
+      'Gateway OpenAI-compatible multi-proveedor (Gemini, Groq, OpenRouter) + Swarm QA MCP.',
     ],
-    stack: ['MCP Protocol', 'TypeScript', 'Node.js', 'LLM Routing', 'Prompt Engineering'],
+    stack: ['Rust', 'Tauri v2', 'YARA-X', 'MCP Protocol', 'TypeScript', 'LLM Routing'],
     accentColor: '#2DD4BF',
-    repoUrl: 'https://github.com/brayancortes22',
-    metrics: 'Multi-LLM Cascade · MCP',
+    repoUrl: 'https://github.com/brayancortes22/bscl-antivirus',
+    metrics: 'Rust EDR · Multi-LLM MCP',
   },
 ];
+
+const PROJECTS_EN: ProjectItem[] = [
+  {
+    ...PROJECTS_ES[0],
+    subtitle: '3D Orbital Observatory & OLAP Engine',
+    summary:
+      'Interactive 60 FPS WebGL Earth globe co-created with @DiegoArias32 & team, featuring real-time UTC subsolar math and embedded DuckDB columnar OLAP over Parquet.',
+    highlights: [
+      'Galactic Problem Solver international award (NASA Space Apps Challenge 2026).',
+      'Sub-50 ms analytical Parquet queries over hundreds of thousands of rows using .NET 10 + DuckDB.',
+      'Resilient NASA ETL pipeline (MODIS/GISTEMP/GRACE) with Polly retries & 3-branch CI/CD.',
+    ],
+  },
+  {
+    ...PROJECTS_ES[1],
+    subtitle: 'X++ Extensions · DMF/OData · SSRS Reports',
+    summary:
+      'Enterprise customizations across Sales, Procurement, and Warehouse Management (WHS) adhering strictly to One Version standards with zero overlayering.',
+    highlights: [
+      'Chain of Command (CoC) & delegate methods extending SalesQuotationTable and PurchTable.',
+      'Custom WHSShipmentSalesTableEntity & staging tables for high-volume DMF/OData sync.',
+      'Critical transaction debugging (InventTrans, InventDim) inside Visual Studio & SQL Server.',
+    ],
+    metrics: '6 mos exp · Zero Overlayering',
+  },
+  {
+    ...PROJECTS_ES[2],
+    subtitle: 'Production Decoupled React 19 + ASP.NET Core',
+    summary:
+      'Production commercial platform with full-page admin console, Google Identity SSO, 2-step verification, and anti-bot DevSecOps hardening.',
+    highlights: [
+      'PBKDF2-SHA256 hashing (100k iterations), invisible Honeypot traps, and IP rate limiting.',
+      'Structured Schema.org SEO verified in Google Search Console with direct WhatsApp order routing.',
+      'Automated 3-branch GitHub Actions pipeline (development -> qa -> main) deployed on Vercel.',
+    ],
+  },
+  {
+    ...PROJECTS_ES[3],
+    title: 'SENA Autogestión Portal',
+    subtitle: '4-Layer Architecture · WebSockets & Streaming ETL',
+    summary:
+      'Real-time academic ecosystem for trainee management, streaming Sofia Plus spreadsheet ingestion, and native multiplatform mobile client.',
+    highlights: [
+      '4-layer Django 5 DRF + Celery Beat + Daphne WebSockets + React 19 + .NET MAUI app.',
+      'Row-by-row streaming Excel ETL (openpyxl) with automated audit inconsistency reporting.',
+      '2FA authentication and role-based institutional access control.',
+    ],
+    metrics: '4 Layers · Real-Time WebSockets',
+  },
+  {
+    ...PROJECTS_ES[4],
+    subtitle: 'WebGL 3D Reactive Audio + Canvas 2D Fallback',
+    summary:
+      'Automotive cockpit jukebox featuring a dual FFT Sonar visualizer and seamless automatic hardware fallback for low-resource head units.',
+    highlights: [
+      'Interactive Three.js 3D scene synchronized in real time with the Web Audio API.',
+      'ThreeErrorBoundary automatic downgrade to lightweight Canvas 2D without reload.',
+      'Touch-first HUD calibrated for both embedded automotive displays and desktop screens.',
+    ],
+  },
+  {
+    ...PROJECTS_ES[5],
+    subtitle: 'High-Concurrency ACID Financial Ledger',
+    summary:
+      'Transactional core banking API built on Java 21 LTS and Spring Boot 3.4 guaranteeing strict ACID consistency, idempotency, and deadlock immunity.',
+    highlights: [
+      'Double-spend prevention via idempotency keys & pessimistic row locking @Lock(PESSIMISTIC_WRITE).',
+      'Deterministic min(A, B) lock ordering preventing deadlocks under concurrent transfers.',
+      'Immutable double-entry ledger auditing and domain-driven validation.',
+    ],
+  },
+  {
+    ...PROJECTS_ES[6],
+    subtitle: 'PHP Commercial Storefront (SENA Productive Project)',
+    summary:
+      'E-Commerce storefront crafted in PHP + MySQL for a specialty Huila coffee brand with dynamic catalog, shopping cart, and order management.',
+    highlights: [
+      '6-month productive software engineering project validated by SENA & I.E. Juan XXIII.',
+      'Full source code handoff and operational documentation delivered to the business owner.',
+    ],
+    metrics: '6 mos exp · Production Handoff',
+  },
+  {
+    ...PROJECTS_ES[7],
+    subtitle: 'Rust + Tauri v2 · MCP Swarms & AI Gateway',
+    summary:
+      'Proprietary cybersecurity toolset in Rust (YARA-X, AES-256-GCM, Ed25519) paired with cascading LLM routing and autonomous MCP agent workflows.',
+    highlights: [
+      'BSCL Antivirus for Windows in Rust + Tauri v2 with PE binary inspection & YARA-X rules.',
+      'OpenAI-compatible multi-provider router (Gemini, Groq, OpenRouter) + Swarm QA MCP.',
+    ],
+  },
+];
+
+export function getProjects(locale: Locale): ProjectItem[] {
+  return locale === 'en' ? PROJECTS_EN : PROJECTS_ES;
+}
