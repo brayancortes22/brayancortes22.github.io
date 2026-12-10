@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { HudNavbar } from './components/HudNavbar';
 import { RecruiterDrawer } from './components/RecruiterDrawer';
 import { ThreeErrorBoundary } from './components/ThreeErrorBoundary';
 import { VerticalShowcase } from './components/VerticalShowcase';
+import { HERO_FACETS } from './data/heroFacets';
 import { getProjects } from './data/projects';
-import type { Locale } from './types/portfolio';
-import { TornadoBackground } from './scene/TornadoBackground';
+import { HeroStageCanvas } from './scenes/HeroStageCanvas';
+import type { HeroFacetId, Locale } from './types/portfolio';
 
 export function App() {
   const [locale, setLocale] = useState<Locale>(() => {
@@ -17,11 +18,13 @@ export function App() {
       return 'es';
     }
   });
+  const [activeFacetId, setActiveFacetId] = useState<HeroFacetId>('fullstack');
   const [autoScroll, setAutoScroll] = useState(false);
   const [webglEnabled, setWebglEnabled] = useState(true);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
 
   const projects = getProjects(locale);
+  const activeFacet = HERO_FACETS.find((f) => f.id === activeFacetId) ?? HERO_FACETS[0];
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -40,7 +43,6 @@ export function App() {
     setWebglEnabled(false);
   }, []);
 
-  // Optional user-triggered smooth vertical auto-scroll (OFF by default)
   useEffect(() => {
     if (!autoScroll) return;
     let rafId = 0;
@@ -66,12 +68,39 @@ export function App() {
     };
   }, [autoScroll]);
 
+  const themeVars = {
+    '--stage-primary': activeFacet.primaryColor,
+    '--stage-secondary': activeFacet.secondaryColor,
+  } as CSSProperties;
+
+  const fallbackBackdrop = (
+    <div
+      className="fixed inset-0 z-0 pointer-events-none bg-[#05070C]"
+      aria-hidden="true"
+    >
+      <img
+        src="/assets/brayan-backdrop.webp"
+        alt=""
+        className="w-full h-full object-cover opacity-55"
+      />
+    </div>
+  );
+
   return (
-    <div className="relative min-h-screen w-full bg-[#05070C] text-[#F8FAFC]">
-      {webglEnabled && (
-        <ThreeErrorBoundary fallback={null}>
-          <TornadoBackground onWebGLError={handleWebGLError} />
+    <div
+      style={themeVars}
+      className="stage-theme relative min-h-screen w-full bg-[#05070C] text-[#F8FAFC]"
+    >
+      {webglEnabled ? (
+        <ThreeErrorBoundary fallback={fallbackBackdrop}>
+          <HeroStageCanvas
+            primaryColor={activeFacet.primaryColor}
+            secondaryColor={activeFacet.secondaryColor}
+            onWebGLError={handleWebGLError}
+          />
         </ThreeErrorBoundary>
+      ) : (
+        fallbackBackdrop
       )}
 
       <HudNavbar
@@ -87,6 +116,8 @@ export function App() {
       <VerticalShowcase
         projects={projects}
         locale={locale}
+        activeFacetId={activeFacetId}
+        onChangeFacet={setActiveFacetId}
         onOpenRecruiter={() => setRecruiterOpen(true)}
       />
 
