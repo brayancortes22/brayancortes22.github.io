@@ -10,7 +10,7 @@ export const UI_TEXT: Record<
     autoScrollPlay: string;
     autoScrollPause: string;
     profileCvsBtn: string;
-    heroBadge: string;
+    portraitAlt: string;
     exploreProjects: string;
     cvsAndContact: string;
     shareLabel: string;
@@ -18,9 +18,13 @@ export const UI_TEXT: Record<
     projectsEyebrow: string;
     projectsHeading: string;
     projectsSubheading: string;
+    filterAll: string;
+    architectureBlueprintTag: string;
     expHeading: string;
     certsHeading: string;
     cvDownloadHeading: string;
+    cvSectionEyebrow: string;
+    cvReadyBadge: string;
     sendMessageBtn: string;
     highlightsLabel: string;
     openLiveWeb: string;
@@ -28,8 +32,6 @@ export const UI_TEXT: Record<
     interactLiveBtn: string;
     closeLiveBtn: string;
     interactHintBtn: string;
-    backendNote: string;
-    backendVerifiedStatus: string;
     drawerExecTitle: string;
     drawerDownloadTitle: string;
     drawerExpTitle: string;
@@ -41,6 +43,7 @@ export const UI_TEXT: Record<
     placeholderMessage: string;
     sendFormBtn: string;
     sendingFormBtn: string;
+    footerTagline: string;
     footerText: string;
   }
 > = {
@@ -52,28 +55,29 @@ export const UI_TEXT: Record<
     autoScrollPlay: 'Auto-Recorrido',
     autoScrollPause: 'Pausar',
     profileCvsBtn: 'Perfil & CVs',
-    heroBadge: 'Galactic Problem Solver · NASA Space Apps 2026 · Co-Founder GLAC Tinto',
+    portraitAlt: 'Retrato de estudio de Brayan Stid Cortés Lombana en capas 3D',
     exploreProjects: 'Explorar Proyectos',
-    cvsAndContact: 'Hojas de Vida (PDF) & Contacto',
-    shareLabel: 'Compartir (.github.io)',
+    cvsAndContact: 'Hojas de Vida & Contacto',
+    shareLabel: 'Compartir',
     copiedLabel: '¡Enlace copiado!',
-    projectsEyebrow: 'Portafolio Interactivo · 8 Proyectos Reales',
+    projectsEyebrow: 'Portafolio Curatorial · 8 Sistemas Reales',
     projectsHeading: 'Arquitectura & Apps en Vivo',
     projectsSubheading:
-      'Al bajar encontrarás cada proyecto con su tarjeta técnica a la izquierda y su vista en vivo o arquitectura a la derecha.',
-    expHeading: 'Experiencia Comprobable (1 Año)',
+      'Filtra por especialidad y explora cada proyecto con su ficha técnica a la izquierda y vista interactiva en vivo o diagrama arquitectónico a la derecha.',
+    filterAll: 'Todos',
+    architectureBlueprintTag: 'Arquitectura Verificada',
+    expHeading: 'Trayectoria & Formación',
     certsHeading: 'Titulación & Reconocimientos',
-    cvDownloadHeading: 'Descarga Directa de Hojas de Vida (PDF)',
-    sendMessageBtn: 'Enviar Mensaje / Referencias',
+    cvDownloadHeading: 'Hojas de Vida Oficiales (PDF)',
+    cvSectionEyebrow: 'Perfil Ejecutivo & Descargas',
+    cvReadyBadge: 'Disponible para proyectos Full-Stack, D365 & 3D',
+    sendMessageBtn: 'Abrir Contacto & Referencias',
     highlightsLabel: 'Arquitectura & Logros',
     openLiveWeb: 'Abrir Web Oficial',
     githubCode: 'Código GitHub',
     interactLiveBtn: 'En Vivo',
     closeLiveBtn: 'Cerrar',
-    interactHintBtn: 'Interactuar en Vivo aquí',
-    backendNote:
-      'Proyecto de arquitectura backend / ERP / integración empresarial sin interfaz pública web.',
-    backendVerifiedStatus: '✓ Estado: Arquitectura Verificada en Producción / Empresarial',
+    interactHintBtn: 'Interactuar en Vivo',
     drawerExecTitle: 'Perfil Ejecutivo',
     drawerDownloadTitle: 'Descargar Hoja de Vida (PDF)',
     drawerExpTitle: 'Experiencia Comprobable (1 Año)',
@@ -85,7 +89,8 @@ export const UI_TEXT: Record<
     placeholderMessage: 'Cuéntame sobre la vacante o proyecto...',
     sendFormBtn: 'Enviar Mensaje',
     sendingFormBtn: 'Abriendo cliente de correo...',
-    footerText: '© 2026 Brayan Stid Cortés Lombana (bscl) · Three.js 3D Vortex + React 19',
+    footerTagline: 'Construido con Three.js Shaders, Nano Banana Z-Depth & React 19.',
+    footerText: '© 2026 Brayan Stid Cortés Lombana (bscl) · Neiva, Huila, Colombia',
   },
   en: {
     navProjects: 'Projects',
@@ -95,28 +100,29 @@ export const UI_TEXT: Record<
     autoScrollPlay: 'Auto-Tour',
     autoScrollPause: 'Pause',
     profileCvsBtn: 'Profile & Resumes',
-    heroBadge: 'Galactic Problem Solver · NASA Space Apps 2026 · Co-Founder GLAC Tinto',
+    portraitAlt: 'Layered studio portrait of Brayan Stid Cortés Lombana',
     exploreProjects: 'Explore Projects',
-    cvsAndContact: 'PDF Resumes & Contact',
-    shareLabel: 'Share (.github.io)',
+    cvsAndContact: 'Resumes & Contact',
+    shareLabel: 'Share',
     copiedLabel: 'Link copied!',
-    projectsEyebrow: 'Interactive Portfolio · 8 Production Systems',
+    projectsEyebrow: 'Curatorial Showcase · 8 Production Systems',
     projectsHeading: 'Architecture & Live Apps',
     projectsSubheading:
-      'Scroll down to inspect every project: technical breakdown on the left, live preview or terminal telemetry on the right.',
-    expHeading: 'Verified Experience (1 Year)',
+      'Filter by domain to inspect every project: technical breakdown on the left, interactive live app or layered architecture schematic on the right.',
+    filterAll: 'All',
+    architectureBlueprintTag: 'Verified Architecture',
+    expHeading: 'Experience & Education',
     certsHeading: 'Degrees & Honors',
-    cvDownloadHeading: 'Direct Resume Downloads (PDF)',
-    sendMessageBtn: 'Send Message / References',
+    cvDownloadHeading: 'Official Resumes (PDF)',
+    cvSectionEyebrow: 'Executive Profile & Downloads',
+    cvReadyBadge: 'Open to Full-Stack, D365 & 3D Engineering roles',
+    sendMessageBtn: 'Open Contact & References',
     highlightsLabel: 'Architecture & Highlights',
     openLiveWeb: 'Open Live Site',
     githubCode: 'GitHub Code',
     interactLiveBtn: 'Live',
     closeLiveBtn: 'Close',
     interactHintBtn: 'Interact Live Here',
-    backendNote:
-      'Backend / ERP / enterprise architecture system without a public standalone web UI.',
-    backendVerifiedStatus: '✓ Status: Production & Enterprise Verified Architecture',
     drawerExecTitle: 'Executive Profile',
     drawerDownloadTitle: 'Download Resume (PDF)',
     drawerExpTitle: 'Verified Experience (1 Year)',
@@ -128,6 +134,7 @@ export const UI_TEXT: Record<
     placeholderMessage: 'Tell me about the role or project...',
     sendFormBtn: 'Send Message',
     sendingFormBtn: 'Opening mail client...',
-    footerText: '© 2026 Brayan Stid Cortés Lombana (bscl) · Three.js 3D Vortex + React 19',
+    footerTagline: 'Crafted with Three.js Shaders, Nano Banana Z-Depth & React 19.',
+    footerText: '© 2026 Brayan Stid Cortés Lombana (bscl) · Neiva, Huila, Colombia',
   },
 };

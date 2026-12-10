@@ -1,11 +1,37 @@
 export type Locale = 'es' | 'en';
 
+export type HeroFacetId = 'fullstack' | 'dynamics' | 'gamedev';
+
+export type ProjectCategory = '3D & OLAP' | 'ERP & Enterprise' | 'Full-Stack' | 'AI & Architecture';
+
+export type ProjectCategoryFilter = 'all' | ProjectCategory;
+
+export interface HeroFacet {
+  id: HeroFacetId;
+  labelEs: string;
+  labelEn: string;
+  headlineTagEs: string;
+  headlineTagEn: string;
+  summaryEs: string;
+  summaryEn: string;
+  metricEs: string;
+  metricEn: string;
+  primaryColor: string;
+  secondaryColor: string;
+}
+
+export interface ArchitectureStage {
+  layer: string;
+  component: string;
+  detail: string;
+}
+
 export interface ProjectItem {
   id: string;
   indexLabel: string;
   title: string;
   subtitle: string;
-  category: '3D & OLAP' | 'ERP & Enterprise' | 'Full-Stack' | 'AI & Architecture';
+  category: ProjectCategory;
   year: string;
   summary: string;
   highlights: string[];
@@ -16,6 +42,7 @@ export interface ProjectItem {
   embeddable?: boolean;
   previewImage?: string;
   metrics: string;
+  architectureFlow?: ArchitectureStage[];
 }
 
 export interface ExperienceItem {

@@ -1,0 +1,16 @@
+export const TECH_STACK_ITEMS = [
+  'React 19',
+  'TypeScript',
+  '.NET 10',
+  'Java 21 LTS',
+  'Spring Boot 3.4',
+  'Rust',
+  'Tauri v2',
+  'Three.js / WebGL',
+  'Dynamics 365 F&O (X++)',
+  'DuckDB OLAP',
+  'Django 5',
+  'PostgreSQL',
+  'Unreal Engine 5.8',
+  'Tailwind CSS v4',
+];
