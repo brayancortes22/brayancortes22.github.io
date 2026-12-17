@@ -32,7 +32,7 @@ export function ProjectFilterBar({
   ];
 
   return (
-    <div className="sticky top-16 sm:top-20 z-20 mb-8 flex justify-start">
+    <div className="mb-8 flex justify-start">
       <div
         role="tablist"
         aria-label={locale === 'es' ? 'Filtrar proyectos por categoría' : 'Filter projects by category'}
