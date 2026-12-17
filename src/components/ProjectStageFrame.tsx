@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Monitor, MousePointerClick, Smartphone, X } from 'lucide-react';
+import { ExternalLink, Monitor, MousePointerClick, Smartphone, X } from 'lucide-react';
 import { UI_TEXT } from '../i18n/translations';
 import type { Locale, ProjectItem } from '../types/portfolio';
 import { ArchitectureBlueprint } from './ArchitectureBlueprint';
@@ -13,6 +13,9 @@ export function ProjectStageFrame({ project, locale }: ProjectStageFrameProps) {
   const t = UI_TEXT[locale];
   const [liveMounted, setLiveMounted] = useState(false);
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
+
+  const previewAlt =
+    locale === 'en' ? `Preview of ${project.title}` : `Vista previa de ${project.title}`;
 
   return (
     <div className="xl:col-span-8 curatorial-card flex flex-col">
@@ -104,7 +107,7 @@ export function ProjectStageFrame({ project, locale }: ProjectStageFrameProps) {
               {project.previewImage && (
                 <img
                   src={project.previewImage}
-                  alt={`Vista previa de ${project.title}`}
+                  alt={previewAlt}
                   className="w-full h-full object-contain bg-[#04060D] transition-transform duration-500 group-hover:scale-[1.02]"
                   loading="lazy"
                 />
@@ -124,10 +127,21 @@ export function ProjectStageFrame({ project, locale }: ProjectStageFrameProps) {
         <div className="relative z-10 aspect-[1280/760] w-full bg-[#04060D] overflow-hidden group">
           <img
             src={project.previewImage}
-            alt={`Vista previa de ${project.title}`}
+            alt={previewAlt}
             className="w-full h-full object-contain bg-[#04060D] transition-transform duration-500 group-hover:scale-[1.02]"
             loading="lazy"
           />
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="specular-glass absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold text-white flex items-center gap-1.5 hover:scale-105 transition"
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
+              <span>{t.openLiveWeb}</span>
+            </a>
+          )}
         </div>
       ) : (
         <div className="relative z-10 flex-1 min-h-[280px] sm:min-h-[340px]">

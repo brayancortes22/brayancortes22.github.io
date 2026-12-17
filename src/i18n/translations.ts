@@ -60,7 +60,7 @@ export const UI_TEXT: Record<
     cvsAndContact: 'Hojas de Vida & Contacto',
     shareLabel: 'Compartir',
     copiedLabel: '¡Enlace copiado!',
-    projectsEyebrow: 'Portafolio Curatorial · 8 Sistemas Reales',
+    projectsEyebrow: 'Portafolio Curatorial · 9 Sistemas Reales',
     projectsHeading: 'Arquitectura & Apps en Vivo',
     projectsSubheading:
       'Filtra por especialidad y explora cada proyecto con su ficha técnica a la izquierda y vista interactiva en vivo o diagrama arquitectónico a la derecha.',
@@ -105,7 +105,7 @@ export const UI_TEXT: Record<
     cvsAndContact: 'Resumes & Contact',
     shareLabel: 'Share',
     copiedLabel: 'Link copied!',
-    projectsEyebrow: 'Curatorial Showcase · 8 Production Systems',
+    projectsEyebrow: 'Curatorial Showcase · 9 Production Systems',
     projectsHeading: 'Architecture & Live Apps',
     projectsSubheading:
       'Filter by domain to inspect every project: technical breakdown on the left, interactive live app or layered architecture schematic on the right.',

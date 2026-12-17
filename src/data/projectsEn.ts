@@ -32,6 +32,17 @@ export const PROJECTS_EN: ProjectItem[] = [
   },
   {
     ...PROJECTS_ES[2],
+    subtitle: 'Production Full-Stack E-Commerce, CRM & Mass ETL',
+    summary:
+      'Production commercial platform, modular CMS, and network CRM with 2.5D botanical showcase, WhatsApp checkout, printable A4 invoicing, and bulk ETL.',
+    highlights: [
+      'React 19 + TypeScript + Tailwind v4 + ASP.NET Core (.NET 10) + MySQL 8.0 with 6 hierarchical roles.',
+      '27-column ExcelJS .xlsx engine with DataValidation and 2-pass PDF catalog extractor (423 SKUs, SHA-256 cache).',
+      'JWT HMAC-SHA256, BotFilter WAF, invisible Honeypot, Law 1581 privacy, and 10,850-session k6 load tests.',
+    ],
+  },
+  {
+    ...PROJECTS_ES[3],
     subtitle: 'Production Decoupled React 19 + ASP.NET Core',
     summary:
       'Production commercial platform with full-page admin console, Google Identity SSO, 2-step verification, and anti-bot DevSecOps hardening.',
@@ -42,7 +53,7 @@ export const PROJECTS_EN: ProjectItem[] = [
     ],
   },
   {
-    ...PROJECTS_ES[3],
+    ...PROJECTS_ES[4],
     title: 'SENA Autogestión Portal',
     subtitle: '4-Layer Architecture · WebSockets & Streaming ETL',
     summary:
@@ -55,7 +66,7 @@ export const PROJECTS_EN: ProjectItem[] = [
     metrics: '4 Layers · Real-Time WebSockets',
   },
   {
-    ...PROJECTS_ES[4],
+    ...PROJECTS_ES[5],
     subtitle: 'WebGL 3D Reactive Audio + Canvas 2D Fallback',
     summary:
       'Automotive cockpit jukebox featuring a dual FFT Sonar visualizer and seamless automatic hardware fallback for low-resource head units.',
@@ -66,7 +77,7 @@ export const PROJECTS_EN: ProjectItem[] = [
     ],
   },
   {
-    ...PROJECTS_ES[5],
+    ...PROJECTS_ES[6],
     subtitle: 'High-Concurrency ACID Financial Ledger',
     summary:
       'Transactional core banking API built on Java 21 LTS and Spring Boot 3.4 guaranteeing strict ACID consistency, idempotency, and deadlock immunity.',
@@ -82,7 +93,7 @@ export const PROJECTS_EN: ProjectItem[] = [
     ],
   },
   {
-    ...PROJECTS_ES[6],
+    ...PROJECTS_ES[7],
     subtitle: 'PHP Commercial Storefront (SENA Productive Project)',
     summary:
       'E-Commerce storefront crafted in PHP + MySQL for a specialty Huila coffee brand with dynamic catalog, shopping cart, and order management.',
@@ -93,7 +104,7 @@ export const PROJECTS_EN: ProjectItem[] = [
     metrics: '6 mos exp · Production Handoff',
   },
   {
-    ...PROJECTS_ES[7],
+    ...PROJECTS_ES[8],
     subtitle: 'Rust + Tauri v2 · MCP Swarms & AI Gateway',
     summary:
       'Proprietary cybersecurity toolset in Rust (YARA-X, AES-256-GCM, Ed25519) paired with cascading LLM routing and autonomous MCP agent workflows.',

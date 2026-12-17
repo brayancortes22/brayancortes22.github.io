@@ -47,8 +47,29 @@ export const PROJECTS_ES: ProjectItem[] = [
     ],
   },
   {
-    id: 'accesorios-lilis',
+    id: 'zorvela-yanbal-prestige',
     indexLabel: '03',
+    title: 'ZORVELA (Yanbal Prestige)',
+    subtitle: 'Full-Stack E-Commerce, CRM & ETL Masivo en Producción',
+    category: 'Full-Stack',
+    year: '2025 – 2026',
+    summary:
+      'Plataforma comercial, CMS modular y gestión de red en producción con catálogo interactivo 2.5D, cierre por WhatsApp, facturación A4 e importación masiva.',
+    highlights: [
+      'React 19 + TypeScript + Tailwind v4 + ASP.NET Core (.NET 10) + MySQL 8.0 con 6 roles jerárquicos.',
+      'Motor .xlsx ExcelJS (27 columnas con DataValidation) y escáner PDF de 423 SKUs con caché SHA-256.',
+      'Blindaje JWT HMAC-SHA256, BotFilter WAF, Honeypot, Ley 1581 y pruebas k6 de 10,850 sesiones.',
+    ],
+    stack: ['.NET 10', 'React 19', 'TypeScript', 'MySQL 8.0', 'Tailwind v4', 'ExcelJS'],
+    accentColor: '#E85D36',
+    liveUrl: 'https://zorvela.tech',
+    embeddable: false,
+    previewImage: '/previews/zorvela.png',
+    metrics: 'Live in Prod · 10,850 VUs k6',
+  },
+  {
+    id: 'accesorios-lilis',
+    indexLabel: '04',
     title: 'Accesorios Lilís E-Commerce & CMS',
     subtitle: 'Full-Stack React 19 + ASP.NET Core en Producción',
     category: 'Full-Stack',
@@ -70,7 +91,7 @@ export const PROJECTS_ES: ProjectItem[] = [
   },
   {
     id: 'autogestion-sena',
-    indexLabel: '04',
+    indexLabel: '05',
     title: 'Portal Autogestión SENA',
     subtitle: 'Arquitectura 4 Capas · WebSockets & ETL Streaming',
     category: 'Full-Stack',
@@ -92,7 +113,7 @@ export const PROJECTS_ES: ProjectItem[] = [
   },
   {
     id: 'carbeat-jukebox',
-    indexLabel: '05',
+    indexLabel: '06',
     title: 'CarBeat v2.2 Automotive Jukebox',
     subtitle: 'Audio Reactivo 3D WebGL + Fallback Canvas 2D',
     category: '3D & OLAP',
@@ -114,7 +135,7 @@ export const PROJECTS_ES: ProjectItem[] = [
   },
   {
     id: 'banking-core-api',
-    indexLabel: '06',
+    indexLabel: '07',
     title: 'Banking Core Transactional API',
     subtitle: 'Ledger Financiero de Alta Concurrencia',
     category: 'ERP & Enterprise',
@@ -138,7 +159,7 @@ export const PROJECTS_ES: ProjectItem[] = [
   },
   {
     id: 'algeri-coffee-php',
-    indexLabel: '07',
+    indexLabel: '08',
     title: 'Algeri Coffee E-Commerce',
     subtitle: 'Plataforma Comercial PHP (Proyecto Productivo SENA)',
     category: 'Full-Stack',
@@ -156,7 +177,7 @@ export const PROJECTS_ES: ProjectItem[] = [
   },
   {
     id: 'smart-ai-router',
-    indexLabel: '08',
+    indexLabel: '09',
     title: 'Smart AI Router & BSCL Antivirus',
     subtitle: 'Rust + Tauri v2 · Enjambres MCP & Gateway IA',
     category: 'AI & Architecture',

@@ -11,8 +11,8 @@ export const HERO_FACETS: HeroFacet[] = [
       'Diseño e implemento sistemas de producción con React 19, .NET 10, Java 21, Rust y flujos agénticos de ingeniería asistida por IA.',
     summaryEn:
       'Building production systems across React 19, .NET 10, Java 21, Rust, and AI-assisted engineering workflows.',
-    metricEs: '8 sistemas reales · Galactic Problem Solver 2026',
-    metricEn: '8 live systems · Galactic Problem Solver 2026',
+    metricEs: '9 sistemas reales · Galactic Problem Solver 2026',
+    metricEn: '9 live systems · Galactic Problem Solver 2026',
     primaryColor: '#38BDF8',
     secondaryColor: '#818CF8',
   },
