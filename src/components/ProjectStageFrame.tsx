@@ -108,7 +108,7 @@ export function ProjectStageFrame({ project, locale }: ProjectStageFrameProps) {
                 <img
                   src={project.previewImage}
                   alt={previewAlt}
-                  className="w-full h-full object-contain bg-[#04060D] transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-top bg-[#04060D] transition-transform duration-500 group-hover:scale-[1.02]"
                   loading="lazy"
                 />
               )}
@@ -128,7 +128,7 @@ export function ProjectStageFrame({ project, locale }: ProjectStageFrameProps) {
           <img
             src={project.previewImage}
             alt={previewAlt}
-            className="w-full h-full object-contain bg-[#04060D] transition-transform duration-500 group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-top bg-[#04060D] transition-transform duration-500 group-hover:scale-[1.02]"
             loading="lazy"
           />
           {project.liveUrl && (
